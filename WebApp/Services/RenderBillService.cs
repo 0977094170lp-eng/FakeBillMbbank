@@ -1,12 +1,21 @@
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
+using System.Runtime.InteropServices;
 
 namespace WebApp.Services;
 
 public class RenderBillService
 {
     private readonly IWebHostEnvironment _environment;
+
+    static RenderBillService()
+    {
+        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+        {
+            AppContext.SetSwitch("System.Drawing.EnableUnixSupport", true);
+        }
+    }
 
     public RenderBillService(IWebHostEnvironment environment)
     {
